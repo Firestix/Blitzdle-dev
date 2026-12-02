@@ -1,0 +1,4 @@
+[submodule "Blitzdle"]
+	path = src
+	url = https://github.com/Firestix/Blitzdle.git
+	branch = main
