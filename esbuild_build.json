@@ -17,6 +17,8 @@
     "define":{
         "IS_PRODUCTION":"true"
     },
+    "format":"esm",
+    "minify":true,
     "drop":["debugger","console"],
     "loader":{
         ".html":"copy",
