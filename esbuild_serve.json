@@ -1,0 +1,30 @@
+{
+    "outdir":"out",
+    "entryPoints":[
+        ["game.js"],
+        ["sw.js"],
+        ["index.html"],
+        ["manifest.json"],
+        ["style.css"],
+        ["favicon.ico"],
+        ["*.png"],
+        ["*.svg"],
+        ["wordlists","*"],
+        ["dialogs","*"]
+    ],
+    "define":{
+        "IS_PRODUCTION":"false"
+    },
+    "format":"esm",
+    "bundle":true,
+    "sourcemap":true,
+    "loader":{
+        ".html":"copy",
+        ".ico":"copy",
+        ".svg":"copy",
+        ".png":"copy",
+        ".json":"copy",
+        ".txt":"copy",
+        ".md":"copy"
+    }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "blitzdle-dev",
+  "version": "1.0.0",
+  "description": "Development environment for Blitzdle",
+  "author": "Max Crull",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "node build.js",
+    "serve": "node serve.js"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "esbuild": "^0.28.2"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  }
+}
