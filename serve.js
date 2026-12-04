@@ -14,8 +14,17 @@ const srcdir = path.join(__dirname,"src")
 
 // fs.cpSync(path.join(__dirname,"src"),outdir,{recursive:true})
 
+let serveOptions = {};
 buildOptions.entryPoints = buildOptions.entryPoints.map(v=>path.join(srcdir,...v));
 if (buildOptions?.outdir) buildOptions.outdir = outdir;
+if (buildOptions.keyfile) {
+    serveOptions.keyfile = buildOptions.keyfile;
+    delete buildOptions.keyfile;
+}
+if (buildOptions.certfile) {
+    serveOptions.certfile = buildOptions.certfile;
+    delete buildOptions.certfile;
+}
 
 // console.log(buildOptions);
 
@@ -24,10 +33,8 @@ if (buildOptions?.outdir) buildOptions.outdir = outdir;
     console.log("starting serve build")
     let ctx = await esbuild.context(buildOptions);
     await ctx.watch();
-    let {hosts,port} = await ctx.serve({
-        servedir:buildOptions.outdir
-    })
-    console.log(`serving source on http://${hosts[0]}:${port}`)
+    let {hosts,port} = await ctx.serve(serveOptions)
+    console.log(`serving source on http${serveOptions?.keyfile && serveOptions?.certfile ? "s" : ""}://${hosts[0]}:${port}`)
 })()
 
 
