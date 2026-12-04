@@ -2,6 +2,7 @@
     "outdir":"out",
     "entryPoints":[
         ["game.js"],
+        ["app.js"],
         ["sw.js"],
         ["index.html"],
         ["manifest.json"],
